@@ -6,8 +6,24 @@
 	--cream: #f4e8d8;
 	--muted: #b7a3ae;
 	--line: rgba(244, 232, 216, 0.14);
+	--glow1: rgba(240, 180, 91, 0.16);
+	--glow2: rgba(140, 47, 69, 0.22);
 	--display: 'Bricolage Grotesque', system-ui, sans-serif;
 	--serif: 'Newsreader', Georgia, serif;
+}
+[data-theme='light'] {
+	--bg: #fbf4ea;
+	--surface: #f0e4d3;
+	--maroon: #8c2f45;
+	--amber: #9a5a00;
+	--cream: #2a1624;
+	--muted: #6e5a66;
+	--line: rgba(42, 22, 36, 0.16);
+	--glow1: rgba(240, 180, 91, 0.28);
+	--glow2: rgba(140, 47, 69, 0.1);
+}
+[data-theme='light'] a:hover {
+	color: #6e3f00;
 }
 * {
 	box-sizing: border-box;
@@ -23,8 +39,8 @@ body {
 	line-height: 1.65;
 	color: var(--cream);
 	background:
-		radial-gradient(60rem 36rem at 85% -8%, rgba(240, 180, 91, 0.16), transparent 70%),
-		radial-gradient(40rem 30rem at -10% 40%, rgba(140, 47, 69, 0.22), transparent 70%), var(--bg);
+		radial-gradient(60rem 36rem at 85% -8%, var(--glow1), transparent 70%),
+		radial-gradient(40rem 30rem at -10% 40%, var(--glow2), transparent 70%), var(--bg);
 	background-repeat: no-repeat;
 	overflow-wrap: break-word;
 }
