@@ -1,23 +1,181 @@
 ---
-import Page from '../layouts/Page.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+const skills = [
+	['Voice AI', 'LiveKit, STT/TTS provider abstraction (Deepgram, Azure, Cartesia, ElevenLabs), VAD, turn detection'],
+	['Infrastructure', 'Kubernetes, KEDA autoscaling, RabbitMQ, Docker, GPU workers on RunPod, AWS'],
+	['LLM and RAG', 'Multi-provider orchestration, MCP tools, vector search, LangGraph, CrewAI, AutoGen'],
+	['Backend', 'Python (FastAPI, Celery), Node.js, MongoDB, Redis, React'],
+];
+const path = [
+	['2024 to now', 'Sr. Software Engineer, PharynxAI', 'Voice agent platform, enterprise RAG, and AI products.'],
+	['2022 to 2024', 'Software Engineer, DeepMindz Innovation', 'Avatar chatbots, RAG assistants, AR try-on, and six full-stack apps.'],
+	['2018 to 2022', 'B.Tech, Dayalbagh Educational Institute', 'Bachelor of Technology.'],
+];
 ---
 
-<Page title="About" description="About Kabir Gupta">
-	<p>
-		I'm a Sr. Software Engineer with four years of experience in real-time conversational AI and
-		distributed systems.
-	</p>
-	<h2>What I work on</h2>
-	<ul>
-		<li>Voice agents: LiveKit, STT/TTS provider abstraction, VAD and turn detection</li>
-		<li>Infrastructure: Kubernetes with KEDA autoscaling, RabbitMQ event pipelines, Docker</li>
-		<li>LLM and RAG: multi-provider orchestration, MCP tools, vector search, agent frameworks</li>
-		<li>Backend: Python (FastAPI, Celery), Node.js, MongoDB, Redis</li>
-	</ul>
-	<h2>Elsewhere</h2>
-	<ul>
-		<li><a href="/Kabir_Gupta_Resume.pdf">Resume (PDF)</a></li>
-		<li><a href="https://github.com/KabirGupta07">GitHub</a></li>
-		<li><a href="https://www.linkedin.com/in/kabir-gupta-0189681b0/">LinkedIn</a></li>
-	</ul>
-</Page>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="About | Kabir Gupta" description="About Kabir Gupta" />
+		<style>
+			.wrap {
+				width: 72rem;
+				max-width: calc(100% - 2.5rem);
+				margin: 0 auto;
+				padding: 2.5rem 0 5rem;
+			}
+			.top {
+				display: grid;
+				grid-template-columns: 1fr 17rem;
+				gap: 4rem;
+				align-items: start;
+			}
+			.top > * {
+				min-width: 0;
+			}
+			h1 {
+				font-size: clamp(3rem, 8vw, 5.5rem);
+				font-weight: 800;
+				letter-spacing: -0.045em;
+				line-height: 0.95;
+				margin-bottom: 1.6rem;
+			}
+			.bio p {
+				max-width: 40rem;
+			}
+			.bio p:first-of-type {
+				font-size: 1.4rem;
+				line-height: 1.5;
+			}
+			.portrait img {
+				display: block;
+				width: 100%;
+				aspect-ratio: 4 / 5;
+				object-fit: cover;
+				object-position: 50% 20%;
+				border-radius: 999px 999px 1.5rem 1.5rem;
+				box-shadow: 0 1.5rem 4rem rgba(240, 180, 91, 0.2);
+			}
+			section {
+				margin-top: 4rem;
+			}
+			section > h2 {
+				margin: 0 0 1rem;
+			}
+			.row {
+				display: grid;
+				grid-template-columns: 13rem 1fr;
+				gap: 0.4rem 2.5rem;
+				padding: 1.2rem 0;
+				border-top: 1px solid var(--line);
+			}
+			.row h3 {
+				margin: 0;
+				color: var(--amber);
+				font-size: 1.1rem;
+			}
+			.row p {
+				margin: 0;
+			}
+			.when {
+				font-family: var(--display);
+				color: var(--muted);
+			}
+			.what strong {
+				display: block;
+				font-family: var(--display);
+				font-weight: 700;
+				font-size: 1.15rem;
+			}
+			.links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6rem 1.6rem;
+				font-family: var(--display);
+				margin-top: 1.6rem;
+			}
+			.links a.primary {
+				background: var(--amber);
+				color: var(--bg);
+				padding: 0.55rem 1.2rem;
+				border-radius: 999px;
+				text-decoration: none;
+				font-weight: 500;
+			}
+			@media (max-width: 780px) {
+				.top {
+					grid-template-columns: 1fr;
+					gap: 2.5rem;
+				}
+				.portrait {
+					order: -1;
+					width: 13rem;
+				}
+				.row {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<div class="wrap">
+			<div class="top">
+				<div class="bio">
+					<h1>About</h1>
+					<p>
+						I build voice AI platforms and the infrastructure that keeps them running at scale.
+					</p>
+					<p>
+						Four years in, my work sits where real-time audio, LLMs, and distributed systems meet:
+						agents that hold a live conversation, pipelines that bill every call accurately, and
+						clusters that grow and shrink with demand.
+					</p>
+					<p>
+						I like systems where swapping a provider, a model, or a deployment target is a config
+						change instead of a rewrite. This site is where I write about what I learn building them.
+					</p>
+					<div class="links">
+						<a class="primary" href="/Kabir_Gupta_Resume.pdf">Download resume</a>
+						<a href="https://github.com/KabirGupta07">GitHub</a>
+						<a href="https://www.linkedin.com/in/kabir-gupta-0189681b0/">LinkedIn</a>
+					</div>
+				</div>
+				<div class="portrait">
+					<img src="/kabir.jpg" alt="Illustrated portrait of Kabir Gupta" width="1000" height="1333" />
+				</div>
+			</div>
+
+			<section>
+				<h2>What I work with</h2>
+				{
+					skills.map(([k, v]) => (
+						<div class="row">
+							<h3>{k}</h3>
+							<p>{v}</p>
+						</div>
+					))
+				}
+			</section>
+
+			<section>
+				<h2>Where I've been</h2>
+				{
+					path.map(([when, what, desc]) => (
+						<div class="row">
+							<span class="when">{when}</span>
+							<p class="what">
+								<strong>{what}</strong>
+								{desc}
+							</p>
+						</div>
+					))
+				}
+			</section>
+		</div>
+		<Footer />
+	</body>
+</html>
