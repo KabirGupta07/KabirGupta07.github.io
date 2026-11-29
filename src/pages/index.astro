@@ -1,0 +1,30 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Hi, I'm Kabir.</h1>
+			<p>
+				Sr. Software Engineer building production <strong>voice AI platforms</strong>, RAG systems,
+				and the infrastructure behind them: LiveKit, Kubernetes, RabbitMQ, and multi-provider LLM
+				orchestration.
+			</p>
+			<p>
+				Read the <a href="/blog">blog</a>, learn <a href="/about">more about me</a>, or find me on
+				<a href="https://github.com/KabirGupta07">GitHub</a> and
+				<a href="https://www.linkedin.com/in/kabir-gupta-0189681b0/">LinkedIn</a>.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
