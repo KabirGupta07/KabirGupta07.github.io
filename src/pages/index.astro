@@ -9,22 +9,112 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				width: 72rem;
+				max-width: calc(100% - 2.5rem);
+				margin: 0 auto;
+				padding: 3rem 0 5rem;
+				display: grid;
+				grid-template-columns: 1.25fr 1fr;
+				gap: 4rem;
+				align-items: center;
+			}
+			.hero > * {
+				min-width: 0;
+			}
+			h1 {
+				font-size: clamp(3.4rem, 9vw, 7rem);
+				font-weight: 800;
+				line-height: 0.95;
+				letter-spacing: -0.045em;
+				margin: 0 0 1.6rem;
+			}
+			.role {
+				font-family: var(--display);
+				font-size: 1.25rem;
+				color: var(--amber);
+				margin: 0 0 1.2rem;
+			}
+			.lede {
+				max-width: 34rem;
+				color: var(--cream);
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.8rem 1.6rem;
+				margin-top: 2rem;
+				font-family: var(--display);
+			}
+			.actions a.primary {
+				background: var(--amber);
+				color: var(--bg);
+				padding: 0.6rem 1.3rem;
+				border-radius: 999px;
+				text-decoration: none;
+				font-weight: 500;
+			}
+			.actions a.primary:hover {
+				background: #ffd08a;
+			}
+			.portrait {
+				position: relative;
+				justify-self: center;
+				width: min(100%, 24rem);
+			}
+			.portrait::before {
+				content: '';
+				position: absolute;
+				inset: -1.2rem -1.2rem 1.2rem 1.2rem;
+				border: 2px solid var(--maroon);
+				border-radius: 999px 999px 1.5rem 1.5rem;
+			}
+			.portrait img {
+				position: relative;
+				display: block;
+				width: 100%;
+				aspect-ratio: 4 / 5;
+				object-fit: cover;
+				object-position: 50% 20%;
+				border-radius: 999px 999px 1.5rem 1.5rem;
+				box-shadow: 0 2rem 5rem rgba(240, 180, 91, 0.22);
+			}
+			@media (max-width: 780px) {
+				.hero {
+					grid-template-columns: 1fr;
+					gap: 3rem;
+					padding-top: 1.5rem;
+				}
+				.portrait {
+					order: -1;
+					width: 15rem;
+					justify-self: start;
+					margin-left: 0;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
-		<main>
-			<h1>Hi, I'm Kabir.</h1>
-			<p>
-				Sr. Software Engineer building production <strong>voice AI platforms</strong>, RAG systems,
-				and the infrastructure behind them: LiveKit, Kubernetes, RabbitMQ, and multi-provider LLM
-				orchestration.
-			</p>
-			<p>
-				See my <a href="/projects">projects</a>, read the <a href="/blog">blog</a>, grab my <a href="/Kabir_Gupta_Resume.pdf">resume</a>, learn <a href="/about">more about me</a>, or find me on
-				<a href="https://github.com/KabirGupta07">GitHub</a> and
-				<a href="https://www.linkedin.com/in/kabir-gupta-0189681b0/">LinkedIn</a>.
-			</p>
-		</main>
+		<section class="hero">
+			<div>
+				<h1>Kabir<br />Gupta</h1>
+				<p class="role">Sr. Software Engineer, voice AI and real-time systems</p>
+				<p class="lede">
+					I build production voice agents, RAG systems, and the infrastructure behind them:
+					LiveKit, Kubernetes, RabbitMQ, and multi-provider LLM orchestration.
+				</p>
+				<div class="actions">
+					<a class="primary" href="/projects">See my projects</a>
+					<a href="/blog">Read the blog</a>
+					<a href="/Kabir_Gupta_Resume.pdf">Resume</a>
+				</div>
+			</div>
+			<div class="portrait">
+				<img src="/kabir.jpg" alt="Illustrated portrait of Kabir Gupta smiling in a maroon hoodie and glasses" width="1000" height="1333" />
+			</div>
+		</section>
 		<Footer />
 	</body>
 </html>
