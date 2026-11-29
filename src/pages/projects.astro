@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+---
+
+<Layout
+	title="Projects"
+	description="Selected work: voice AI, RAG, and infrastructure."
+	pubDate={new Date('November 30 2026')}
+>
+	<h2>Selected work</h2>
+
+	<h3>Voice AI agent platform</h3>
+	<p>
+		Production LiveKit voice agents that scale from single-node Docker to Kubernetes with KEDA
+		autoscaling driven by RabbitMQ queue depth. Plugin-based STT/TTS providers (Deepgram, Azure,
+		Cartesia, ElevenLabs, custom GPU models), metadata-driven agent configuration, MCP tool
+		integration, and an event-driven billing pipeline.
+	</p>
+	<p><em>Python · LiveKit · Kubernetes · KEDA · RabbitMQ · MCP</em></p>
+
+	<h3>Enterprise RAG platform</h3>
+	<p>
+		Document intelligence stack with a semantic chunking pipeline, Oracle 23ai vector search,
+		async ingestion via Celery, and a pluggable multi-provider abstraction over embedding and LLM
+		backends (OpenAI, Ollama, vLLM, SentenceTransformers).
+	</p>
+	<p><em>FastAPI · Celery · Redis · Oracle 23ai · Docker Compose</em></p>
+
+	<h3>Cosmetic ingredient analyser</h3>
+	<p>
+		API that reads ingredient lists from product labels with a vision LLM and rates them against
+		FDA, EU and ASEAN safety standards, with an LLM fallback for unmapped ingredients and a
+		human-review loop to grow the dataset.
+	</p>
+	<p><em>Python · FastAPI · Vision LLM · RAG</em></p>
+
+	<h3>Agentic AI framework</h3>
+	<p>Multi-agent orchestration experiments across LangGraph, LangChain, CrewAI and AutoGen.</p>
+
+	<h2>Open source</h2>
+	<ul>
+		<li><a href="https://github.com/KabirGupta07/mcp_repo">mcp_repo</a> — Model Context Protocol (TypeScript)</li>
+		<li><a href="https://github.com/KabirGupta07/youtube-ai-agent-app">youtube-ai-agent-app</a> — AI agent app (TypeScript)</li>
+		<li><a href="https://github.com/KabirGupta07/notification-service">notification-service</a> — notification service (JavaScript)</li>
+		<li><a href="https://github.com/KabirGupta07/rabbit-mq">rabbit-mq</a> — RabbitMQ examples (JavaScript)</li>
+		<li><a href="https://github.com/KabirGupta07/E-Commerce-API">E-Commerce-API</a> — backend API for an e-commerce app (JavaScript)</li>
+	</ul>
+</Layout>
