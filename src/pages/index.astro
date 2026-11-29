@@ -2,7 +2,13 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
@@ -80,7 +86,52 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				border-radius: 999px 999px 1.5rem 1.5rem;
 				box-shadow: 0 2rem 5rem rgba(240, 180, 91, 0.22);
 			}
+			.latest {
+				width: 72rem;
+				max-width: calc(100% - 2.5rem);
+				margin: 0 auto;
+				padding: 0 0 5rem;
+			}
+			.latest header {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				margin-bottom: 0.6rem;
+				font-family: var(--display);
+			}
+			.latest h2 {
+				margin: 0;
+			}
+			.post {
+				display: grid;
+				grid-template-columns: 9rem 1fr;
+				gap: 0.3rem 2rem;
+				padding: 1.3rem 0;
+				border-top: 1px solid var(--line);
+				text-decoration: none;
+				color: var(--cream);
+			}
+			.post .date {
+				font-family: var(--display);
+				color: var(--muted);
+				font-size: 0.95rem;
+				padding-top: 0.3rem;
+			}
+			.post h3 {
+				margin: 0 0 0.2rem;
+				font-size: 1.5rem;
+			}
+			.post p {
+				margin: 0;
+				color: var(--muted);
+			}
+			.post:hover h3 {
+				color: var(--amber);
+			}
 			@media (max-width: 780px) {
+				.post {
+					grid-template-columns: 1fr;
+				}
 				.hero {
 					grid-template-columns: 1fr;
 					gap: 3rem;
@@ -114,6 +165,25 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			<div class="portrait">
 				<img src="/kabir.jpg" alt="Illustrated portrait of Kabir Gupta smiling in a maroon hoodie and glasses" width="1000" height="1333" />
 			</div>
+		</section>
+		<section class="latest">
+			<header>
+				<h2>Latest posts</h2>
+				<a href="/blog">All posts</a>
+			</header>
+			{
+				posts.map((p) => (
+					<a class="post" href={`/blog/${p.id}/`}>
+						<span class="date">
+							<FormattedDate date={p.data.pubDate} />
+						</span>
+						<div>
+							<h3>{p.data.title}</h3>
+							<p>{p.data.description}</p>
+						</div>
+					</a>
+				))
+			}
 		</section>
 		<Footer />
 	</body>
